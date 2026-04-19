@@ -9,16 +9,19 @@ export type DealDto = {
   assignments: Record<string, PersonDto[]>;
 };
 
+/** 空文字 = 同一オリジン（Docker の Nginx が /api をバックエンドへプロキシ） */
 function apiBase(): string {
-  const base = import.meta.env.VITE_API_BASE_URL;
-  if (!base) {
-    throw new Error("VITE_API_BASE_URL が未設定です");
+  const raw = import.meta.env.VITE_API_BASE_URL;
+  if (raw === undefined || raw === "") {
+    return "";
   }
-  return base.replace(/\/$/, "");
+  return String(raw).replace(/\/$/, "");
 }
 
 export async function fetchDeals(userId: string): Promise<DealDto[]> {
-  const res = await fetch(`${apiBase()}/api/deals`, {
+  const base = apiBase();
+  const url = base ? `${base}/api/deals` : "/api/deals";
+  const res = await fetch(url, {
     headers: {
       "X-User-Id": userId,
     },

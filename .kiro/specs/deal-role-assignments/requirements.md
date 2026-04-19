@@ -70,3 +70,7 @@
 
 1. The lead-hr-relation application shall 商談のパイプライン段階、直近活動、期限など、商談の進行状態を主眼とした情報を、本仕様の必須要素としては要求しない。
 2. Where 上記のような状態情報が同じ画面に併記される場合があるとき、the lead-hr-relation application shall ユーザーが標準5役割のアサイン情報に到達できる導線を失わないようにする。
+
+## 関連ドキュメント
+
+- 担当者（人物）の登録に関するユーザーストーリー（ユーザー名・標準5役割・所属部署テキスト）: [`user-stories-person-registration.md`](./user-stories-person-registration.md)
